@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Apartman</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 50px;
+        }
+        .confirmation-message {
+            text-align: center;
+            margin: 20px 0;
+        }
+        form {
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #dc3545; /* Red */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #c82333; /* Darker shade of red when hovered */
+        }
+        .cancel-link {
+    
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff; /* Blue */
+            transition: color 0.3s;
+        }
+        .cancel-link:hover {
+            color: #0056b3; /* Darker shade of blue when hovered */
+        }
+    </style>
+</head>
+<body>
+    <h1>Delete Apartman</h1>
+    <div class="confirmation-message">
+        <p>Are you sure you want to delete this apartman?</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+</body>
+</html>

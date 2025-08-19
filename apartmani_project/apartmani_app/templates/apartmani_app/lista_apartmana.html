@@ -1,0 +1,118 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MongoDB Apartmani</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; /* Light gray */
+    margin: 0;
+    padding: 20px;
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Action buttons */
+.action-buttons a {
+    margin-right: 10px;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.action-buttons a.update {
+    background-color: #007bff; /* Blue */
+    color: white;
+    padding: 5px 10px; /* Adjust padding as needed */
+    border-radius: 3px; /* Add border-radius for rounded corners */
+    text-decoration: none; /* Remove underline */
+    transition: background-color 0.3s; /* Add transition effect */
+}
+
+.action-buttons a.update:hover {
+    background-color: #0056b3; /* Darker shade of blue when hovered */
+}
+
+.action-buttons a.delete {
+    background-color: #dc3545; 
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.action-buttons a.delete:hover {
+    background-color: #c82333; 
+}
+
+/* Create button */
+.create-button {
+    margin-top: 20px;
+}
+
+.create-button a {
+    text-decoration: none;
+    padding: 10px 20px;
+    background-color: #4caf50; /* Green */
+    color: white;
+    border-radius: 5px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.create-button a:hover {
+    background-color: #388e3c; /* Darker shade of green when hovered */
+}
+    </style>
+</head>
+<body>
+    <h1>MongoDB Apartmani</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Adresa</th>
+                <th>Grad</th>
+                <th>Broj Osoba</th>
+                <th>Cijena</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apartman in apartmani %}
+            <tr>
+                <td>{{ apartman.naziv }}</td>
+                <td>{{ apartman.adresa }}</td>
+                <td>{{ apartman.grad }}</td>
+                <td>{{ apartman.broj_osoba }}</td>
+                <td>{{ apartman.cijena }}</td>
+                <td>{{ apartman.status }}</td>
+                <td class="action-buttons">
+                    <a href="{% url 'update_apartman' apartman|get_object_id %}" class="update">Update</a>
+                    <a href="{% url 'delete_apartman' apartman|get_object_id %}" class="delete">Delete</a>
+                    {% csrf_token %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="create-button">
+        <a href="{% url 'create_apartman' %}">Create New Apartman</a>
+    </div>
+</body>
+</html>
